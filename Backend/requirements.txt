@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+transformers
+sentence-transformers
+scikit-learn
+torch
+venv\Scripts\activate
+python -m uvicorn main:app --reload //Backend 
+python -m http.server 5500 ../Frontend //Frontend
+python -m http.server 5500
+//Running Backend Terminal
+cd Backend
+//Running Frontend Terminal
+cd Frontend
+python -m http.server 5500

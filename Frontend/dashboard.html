@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>ParaMind AI</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial;
+            background: #f4f4f9;
+            padding: 30px;
+        }
+
+        .container {
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 10px;
+        }
+
+        textarea {
+
+            width: 100%;
+
+            height: 150px;
+
+            padding: 10px;
+
+            font-size: 18px;
+        }
+
+        button {
+
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 15px;
+
+            font-size: 25px;
+
+            background: purple;
+
+            color: white;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+        }
+
+        .card {
+
+            margin-top: 30px;
+
+            background: #eeeeee;
+
+            padding: 20px;
+
+            border-radius: 10px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1 align="center">
+            ParaMind AI
+        </h1>
+
+        <h3 align="center">
+            AI-Powered Paraphrasing
+            & Similarity Analyzer
+        </h3>
+
+        <textarea
+            id="inputText"
+            placeholder="Enter text here..."
+        ></textarea>
+
+        <button
+            onclick="generateParaphrases()"
+        >
+            Generate Paraphrases
+        </button>
+
+        <div id="results"></div>
+
+    </div>
+
+    <script>
+
+        async function generateParaphrases() {
+
+            const text =
+                document.getElementById(
+                    "inputText"
+                ).value;
+
+            const resultsDiv =
+                document.getElementById(
+                    "results"
+                );
+
+            resultsDiv.innerHTML =
+                "<h2>Loading...</h2>";
+
+            try {
+
+                const response = await fetch(
+
+                    "http://127.0.0.1:8000/paraphrase",
+
+                    {
+
+                        method: "POST",
+
+                        headers: {
+
+                            "Content-Type":
+                            "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            text: text
+                        })
+                    }
+                );
+
+                const data =
+                    await response.json();
+
+                resultsDiv.innerHTML = "";
+
+                data.results.forEach(item => {
+
+                    resultsDiv.innerHTML += `
+
+                    <div class="card">
+
+                        <h2>
+                        Paraphrased Text
+                        </h2>
+
+                        <p>
+                        ${item.paraphrased_text}
+                        </p>
+
+                        <h3>
+                        Plagiarism Score:
+                        ${item.plagiarism_score}
+                        </h3>
+
+                        <h3>
+                        Risk Level:
+                        ${item.risk_level}
+                        </h3>
+
+                    </div>
+
+                    `;
+                });
+
+            }
+
+            catch(error) {
+
+                console.log(error);
+
+                resultsDiv.innerHTML =
+
+                "<h2 style='color:red;'>Backend connection failed</h2>";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
